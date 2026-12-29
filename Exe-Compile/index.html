@@ -1,52 +1,25 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Exe-Compile — SYNORA Studios</title>
-  <meta name="description" content="Exe-Compile — empaquetez une archive ZIP dans un exécutable Windows .exe.">
-  <link rel="canonical" href="https://jo-applia.github.io/Exe-Compile/">
-  <link rel="stylesheet" href="/style.css?v=20261229-execompile">
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exe-Compile — SYNORA Studio</title>
+<meta name="description" content="Exe-Compile, le packager ZIP → EXE de SYNORA Studio.">
+<style>
+:root{--bg:#06070b;--panel:#0d1018;--line:#222838;--text:#f7f8fb;--muted:#9aa3b5;--accent:#8b7cff;--cyan:#5ee7ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 75% 8%,#211c45 0,transparent 28%),radial-gradient(circle at 15% 40%,#102b36 0,transparent 22%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#fff0 0,#fff0 49%,#ffffff04 50%,#fff0 51%);background-size:100% 6px;opacity:.22}
+a{color:inherit;text-decoration:none}.nav{height:74px;border-bottom:1px solid #ffffff12;background:#06070bcc;backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);position:sticky;top:0;z-index:10}.logo{font-weight:900;letter-spacing:-.05em;font-size:1.35rem}.logo i{color:var(--accent);font-style:normal}.links{display:flex;gap:26px;color:#aab1c1;font-size:.9rem}.links a:hover{color:white}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}.hero{min-height:720px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:60px}.eyebrow{font-size:.75rem;font-weight:900;letter-spacing:.18em;color:#a99fff}.hero h1{font-size:clamp(4rem,9vw,8rem);line-height:.84;letter-spacing:-.085em;margin:18px 0 26px}.hero h1 span{display:block;color:#a79cff}.hero p{max-width:610px;color:var(--muted);font-size:1.12rem;line-height:1.75}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.btn{padding:15px 20px;border:1px solid #ffffff18;border-radius:13px;font-weight:850}.btn.primary{background:#fff;color:#080910}.btn:hover{transform:translateY(-2px);transition:.2s}
+.visual{height:430px;border:1px solid #ffffff16;border-radius:34px;background:linear-gradient(145deg,#14172a,#080a10);box-shadow:0 30px 100px #0008;position:relative;overflow:hidden;padding:28px}.visual:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#806fff33;filter:blur(50px);right:-60px;top:-60px}.window{position:absolute;inset:28px;background:#080b12;border:1px solid #ffffff12;border-radius:20px;overflow:hidden}.windowbar{height:42px;border-bottom:1px solid #ffffff0f;display:flex;align-items:center;gap:7px;padding:0 15px}.dot{width:8px;height:8px;border-radius:50%;background:#3a4050}.code{padding:28px;font:13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#aeb8ca}.code b{color:#8b7cff}.code em{color:#5ee7ff;font-style:normal}.code strong{color:#fff}.progress{position:absolute;left:28px;right:28px;bottom:28px;height:5px;border-radius:10px;background:#1a2030;overflow:hidden}.progress i{display:block;width:72%;height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:10px}
+.section{padding:100px 0}.section h2{font-size:clamp(2rem,4vw,3.7rem);letter-spacing:-.055em;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}.card{padding:28px;border:1px solid #ffffff12;background:#0b0e16cc;border-radius:22px;min-height:210px}.num{font:12px ui-monospace;color:var(--cyan)}.card h3{font-size:1.35rem}.card p{color:var(--muted);line-height:1.7}.strip{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:28px;border:1px solid #ffffff12;border-radius:24px;background:linear-gradient(100deg,#111526,#0b0d13)}.strip strong{font-size:1.35rem}.strip span{color:var(--muted)}footer{border-top:1px solid #ffffff10;padding:30px 24px;color:#778092;display:flex;justify-content:space-between;max-width:1180px;margin:auto}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:70px;min-height:auto}.visual{height:330px}.grid{grid-template-columns:1fr}.links{display:none}.hero h1{font-size:4.7rem}.strip,footer{flex-direction:column;align-items:flex-start}}
+</style></head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/">SYNORA</a>
-    <nav><a href="/">Accueil</a><a href="/Exe-Compile/">Exe-Compile</a><a href="/Exe-Compile/download/">Télécharger</a></nav>
-  </header>
-  <main class="exe-page">
-    <section class="exe-hero">
-      <div>
-        <span class="exe-badge">SYNORA STUDIOS · WINDOWS</span>
-        <h1>Exe-Compile</h1>
-        <p class="lead">Transforme une archive ZIP en un exécutable Windows autonome. Simple à utiliser, pensé pour empaqueter rapidement un projet.</p>
-        <div class="exe-actions">
-          <a class="primary-btn" href="/Exe-Compile/download/">Télécharger pour Windows →</a>
-          <a href="https://github.com/Jo-ApplIA/exe-compilator" target="_blank" rel="noopener">Voir le code ↗</a>
-        </div>
-      </div>
-      <aside class="exe-panel">
-        <div class="big-icon">▣</div>
-        <span>ZIP → EXE</span>
-        <h2>Un emballage Windows, pas une magie noire.</h2>
-        <p>Exe-Compile ajoute une archive ZIP à un petit lanceur Windows natif. Au lancement, les fichiers sont extraits temporairement puis le fichier de démarrage choisi est ouvert.</p>
-      </aside>
-    </section>
-    <section class="exe-content">
-      <p class="eyebrow">POURQUOI EXE-COMPILE ?</p>
-      <h2>Un outil compact pour distribuer un projet.</h2>
-      <p>Choisis ton ZIP, vérifie le fichier de démarrage et génère ton EXE. La version actuelle contrôle l’archive avant l’empaquetage et utilise un format de contenu embarqué robuste.</p>
-      <div class="exe-features">
-        <article class="card"><span>01 · RAPIDE</span><h3>Copie en flux</h3><p>Les grosses archives sont copiées par blocs afin d’éviter de charger tout le ZIP en mémoire.</p></article>
-        <article class="card"><span>02 · DURCI</span><h3>Contrôles ZIP</h3><p>Chemins dangereux, doublons ambigus, liens symboliques et archives problématiques sont contrôlés.</p></article>
-        <article class="card"><span>03 · WINDOWS</span><h3>Lanceur natif</h3><p>Le lanceur est compilé avec MSVC pour Windows x64 et intégré automatiquement à l’application.</p></article>
-      </div>
-    </section>
-    <section class="exe-content">
-      <p class="eyebrow">À SAVOIR</p>
-      <h2>Ce n’est pas un compilateur de code source.</h2>
-      <p>Exe-Compile fait du <strong>packaging ZIP → EXE</strong>. Il ne transforme pas du Python, du JavaScript, du C ou un autre langage en programme Windows. Le ZIP doit contenir un fichier de démarrage adapté à Windows.</p>
-    </section>
-  </main>
-  <footer><span>© 2026 SYNORA · Exe-Compile</span><a href="/Exe-Compile/download/">Télécharger ↗</a></footer>
-</body>
-</html>
+<header class="nav"><a class="logo" href="/">SYNORA<span> Studio</span><i>·</i></a><nav class="links"><a href="/">Accueil</a><a href="/Exe-Compile/">Exe-Compile</a><a href="/Exe-Compile/download/">Télécharger</a></nav></header>
+<main>
+<section class="hero wrap"><div><div class="eyebrow">SYNORA STUDIO · WINDOWS</div><h1>Exe-<span>Compile.</span></h1><p>Un outil moderne pour emballer ton projet dans un exécutable Windows. Tu fournis un ZIP, tu choisis son point d'entrée, Exe-Compile construit le reste.</p><div class="buttons"><a class="btn primary" href="/Exe-Compile/download/">Télécharger pour Windows ↗</a><a class="btn" href="https://github.com/Jo-ApplIA/exe-compilator">Voir le projet GitHub</a></div></div>
+<div class="visual"><div class="window"><div class="windowbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="code"><div><b>EXE-COMPILE</b> / build</div><br><div>archive&nbsp;&nbsp; <strong>mon-projet.zip</strong></div><div>entry&nbsp;&nbsp;&nbsp;&nbsp; <em>index.html</em></div><div>launcher&nbsp;&nbsp; native / x64</div><br><div><b>✓</b> archive checked</div><div><b>✓</b> payload embedded</div><div><b>✓</b> executable ready</div></div></div><div class="progress"><i></i></div></div></section>
+<section class="section wrap"><div class="eyebrow">POURQUOI</div><h2>Distribuer un projet<br>sans prise de tête.</h2><div class="grid"><article class="card"><span class="num">01 / PACKAGING</span><h3>ZIP → EXE</h3><p>Ton archive est intégrée à un lanceur Windows natif. Le fichier de démarrage est choisi avant la génération.</p></article><article class="card"><span class="num">02 / ROBUSTESSE</span><h3>Contrôles intégrés</h3><p>Les chemins dangereux et la structure de l’archive sont vérifiés avant de produire l’exécutable.</p></article><article class="card"><span class="num">03 / PERFORMANCE</span><h3>Pensé pour les gros ZIP</h3><p>Le packaging copie les données par blocs au lieu de charger toute l’archive en mémoire.</p></article></div></section>
+<section class="section wrap"><div class="strip"><div><strong>Prêt à tester Exe-Compile ?</strong><br><span>Windows 64 bits · version 1.0</span></div><a class="btn primary" href="/Exe-Compile/download/">Télécharger Zip2Exe.exe →</a></div></section>
+</main><footer><span>© 2026 SYNORA Studio · Exe-Compile</span><a href="/">Retour à SYNORA</a></footer>
+</body></html>
