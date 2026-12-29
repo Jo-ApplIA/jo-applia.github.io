@@ -1,0 +1,49 @@
+name: Sync Exe-Compile Windows binary
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "Exe-Compile/download/Zip2Exe.exe"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-exe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download latest successful Zip2Exe artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp-exe
+          RUN_ID="$(gh api repos/Jo-ApplIA/exe-compilator/actions/runs --paginate -H "Accept: application/vnd.github+json" --jq '.workflow_runs[] | select(.status=="completed" and .conclusion=="success") | .id' | head -n 1)"
+          test -n "$RUN_ID"
+          gh run download "$RUN_ID" --repo Jo-ApplIA/exe-compilator --name Zip2Exe-Windows --dir .tmp-exe
+          test -f ".tmp-exe/Zip2Exe.exe"
+          mkdir -p Exe-Compile/download
+          cp ".tmp-exe/Zip2Exe.exe" "Exe-Compile/download/Zip2Exe.exe"
+          rm -rf .tmp-exe
+
+      - name: Commit binary when changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- Exe-Compile/download/Zip2Exe.exe; then
+            echo "Zip2Exe.exe is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Exe-Compile/download/Zip2Exe.exe
+          git commit -m "build: sync latest Exe-Compile Windows binary"
+          git push
